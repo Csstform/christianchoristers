@@ -34,7 +34,9 @@ function ProgramList({
                   <p className="muted">
                     {formatProgramWhen(program.startsAt, program.endsAt)}
                     {program.location ? ` · ${program.location}` : ""}
-                    {program.isPublic ? " · Public schedule" : ""}
+                    {program.isPublic
+                      ? " · On public home"
+                      : " · Internal only"}
                   </p>
                 </div>
                 <Link className="btn btn-quiet" href={`/app/calendar/${program.id}`}>

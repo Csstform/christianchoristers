@@ -63,7 +63,7 @@ export async function createProgram(input: {
       startsAt: input.startsAt,
       endsAt: input.endsAt ?? null,
       details: input.details?.trim() || null,
-      isPublic: Boolean(input.isPublic),
+      isPublic: input.isPublic !== false,
       createdById: input.createdById,
     })
     .returning();
