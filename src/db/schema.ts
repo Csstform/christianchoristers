@@ -152,7 +152,7 @@ export const programs = pgTable("programs", {
   endsAt: timestamp("ends_at", { withTimezone: true }),
   details: text("details"),
   /** When true, upcoming programs appear on the public home schedule. */
-  isPublic: boolean("is_public").notNull().default(false),
+  isPublic: boolean("is_public").notNull().default(true),
   createdById: uuid("created_by_id").references(() => users.id),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()

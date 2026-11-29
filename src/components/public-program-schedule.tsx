@@ -17,7 +17,7 @@ export async function PublicProgramSchedule({ limit = 5 }: { limit?: number }) {
 
       {upcoming.length === 0 ? (
         <p className="muted home-schedule__empty">
-          No upcoming programs announced yet. Check back soon.
+          No upcoming public programs announced yet. Check back soon.
         </p>
       ) : (
         <ul className="home-schedule__list">

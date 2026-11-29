@@ -36,6 +36,13 @@
       "when": 1795350000000,
       "tag": "0004_site_hardening",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795972800000,
+      "tag": "0005_public_programs_default",
+      "breakpoints": true
     }
   ]
 }
