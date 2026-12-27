@@ -10,18 +10,17 @@ import {
 } from "@/lib/crypto";
 import { createInviteRecord } from "@/lib/invites";
 import type { UserRole } from "@/db/schema";
-
-const SESSION_COOKIE = "cc_session";
-const SESSION_DAYS = 30;
+import {
+  SESSION_COOKIE_NAME,
+  sessionCookieClearOptions,
+  sessionCookieSetOptions,
+  sessionExpiryDate,
+} from "@/lib/session-cookie";
 
 export type SessionUser = Pick<
   User,
   "id" | "email" | "name" | "role" | "status"
 >;
-
-function sessionExpiry(): Date {
-  return new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
-}
 
 export async function createInvite(input: {
   email: string;
@@ -123,34 +122,23 @@ export async function loginWithPassword(input: {
 
 export async function createSession(userId: string): Promise<void> {
   const rawToken = generateToken();
+  const expiresAt = sessionExpiryDate();
   await db.insert(sessions).values({
     userId,
     tokenHash: hashToken(rawToken),
-    expiresAt: sessionExpiry(),
+    expiresAt,
   });
   const jar = await cookies();
-  jar.set(SESSION_COOKIE, rawToken, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    expires: sessionExpiry(),
-  });
+  jar.set(SESSION_COOKIE_NAME, rawToken, sessionCookieSetOptions(expiresAt));
 }
 
 export async function destroySession(): Promise<void> {
   const jar = await cookies();
-  const raw = jar.get(SESSION_COOKIE)?.value;
+  const raw = jar.get(SESSION_COOKIE_NAME)?.value;
   if (raw) {
     await db.delete(sessions).where(eq(sessions.tokenHash, hashToken(raw)));
   }
-  jar.set(SESSION_COOKIE, "", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    expires: new Date(0),
-  });
+  jar.set(SESSION_COOKIE_NAME, "", sessionCookieClearOptions());
 }
 
 async function userFromSessionToken(
@@ -182,7 +170,7 @@ async function userFromSessionToken(
 
 export async function getCurrentUser(): Promise<SessionUser | null> {
   const jar = await cookies();
-  return userFromSessionToken(jar.get(SESSION_COOKIE)?.value);
+  return userFromSessionToken(jar.get(SESSION_COOKIE_NAME)?.value);
 }
 
 /** Resolve the signed-in user from a Pages API cookie jar. */
@@ -192,7 +180,7 @@ export async function getCurrentUserFromCookie(
   return userFromSessionToken(cookieValue);
 }
 
-export const sessionCookieName = SESSION_COOKIE;
+export const sessionCookieName = SESSION_COOKIE_NAME;
 
 export async function requireUser(): Promise<SessionUser> {
   const user = await getCurrentUser();

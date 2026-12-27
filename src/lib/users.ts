@@ -143,6 +143,9 @@ export async function updateUserStatus(input: {
     });
 
   if (input.status === "disabled") {
+    // Revoke server-side sessions. The victim's browser cookie is cleared on
+    // their next /app (or auth page) hit via /auth/clear-session — we cannot
+    // clear another browser's cookie from this admin request.
     await db.delete(sessions).where(eq(sessions.userId, input.userId));
     await invalidateOutstandingInvites(input.userId);
   }

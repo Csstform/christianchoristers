@@ -12,7 +12,8 @@ export default async function MemberAppLayout({
 }) {
   const user = await getCurrentUser();
   if (!user) {
-    redirect("/login");
+    // Clear any stale/forged cookie so middleware cannot bounce us back to /app.
+    redirect("/auth/clear-session?next=/login");
   }
 
   return (
