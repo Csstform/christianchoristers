@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { AppThemeToggle, useAppTheme } from "@/components/app-theme";
+import { AppThemeToggle } from "@/components/app-theme";
 import { logoutAction } from "@/lib/actions";
 import type { SessionUser } from "@/lib/auth";
 import {
@@ -156,9 +156,6 @@ export function AppNav({
   const moreLinks = buildMoreLinks(user.role);
   const moreHrefs = moreLinks.map((link) => link.href);
   const moreActive = isMoreCurrent(current, moreHrefs);
-  const { resolved: theme } = useAppTheme();
-  const logoSrc =
-    theme === "dark" ? "/brand-logo-light.png" : "/brand-logo.png";
   const [moreOpen, setMoreOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const morePanelId = useId();
@@ -218,17 +215,27 @@ export function AppNav({
             className="brand-mark app-nav-logo"
             aria-label="Christian Choristers member home"
           >
+            {/* Both marks ship in the DOM; CSS picks by data-app-theme so light
+                mode never flashes the white logo (invisible on paper). */}
             <Image
-              src={logoSrc}
-              alt="Christian Choristers"
+              src="/brand-logo.png"
+              alt=""
               width={160}
               height={72}
-              className={`brand-logo app-nav-logo__img${
-                theme === "dark" ? " brand-logo--light" : ""
-              }`}
-              style={{ width: "auto", height: "auto" }}
+              className="brand-logo app-nav-logo__img app-nav-logo__img--ink"
+              sizes="140px"
               priority
             />
+            <Image
+              src="/brand-logo-light.png"
+              alt=""
+              width={160}
+              height={72}
+              className="brand-logo brand-logo--light app-nav-logo__img app-nav-logo__img--light"
+              sizes="140px"
+              priority
+            />
+            <span className="sr-only">Christian Choristers</span>
           </Link>
           <p className="muted app-nav-signed-in">
             Signed in as {user.name} · {user.role}
