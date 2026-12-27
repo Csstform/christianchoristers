@@ -105,8 +105,10 @@ export async function deleteSongAction(songId: string): Promise<MusicActionResul
     const existing = await getSong(songId);
     if (!existing) throw new Error("Song not found.");
     for (const asset of existing.assets) {
+      const absolute = absoluteUploadPath(asset.storagePath);
+      if (!absolute) continue;
       try {
-        await unlink(absoluteUploadPath(asset.storagePath));
+        await unlink(absolute);
       } catch {
         // Ignore missing files on disk.
       }
@@ -129,10 +131,13 @@ export async function deleteSongAssetAction(
     await requireUploader();
     const asset = await deleteSongAsset(assetId);
     if (!asset) throw new Error("File not found.");
-    try {
-      await unlink(absoluteUploadPath(asset.storagePath));
-    } catch {
-      // File may already be missing on disk; DB row is the source of truth for UI.
+    const absolute = absoluteUploadPath(asset.storagePath);
+    if (absolute) {
+      try {
+        await unlink(absolute);
+      } catch {
+        // File may already be missing on disk; DB row is the source of truth for UI.
+      }
     }
     revalidatePath("/app/music");
     return { ok: true, message: "File removed." };

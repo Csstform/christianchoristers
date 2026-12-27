@@ -59,8 +59,26 @@ export async function saveUploadStream(input: {
   return { storagePath: relative.replace(/\\/g, "/"), absolutePath };
 }
 
-export function absoluteUploadPath(storagePath: string): string {
-  return path.join(uploadsRoot(), storagePath);
+/**
+ * Resolve a stored relative path under the uploads root.
+ * Returns null when the path is empty, absolute, or would escape the root
+ * (defense-in-depth against a poisoned DB storage_path).
+ */
+export function absoluteUploadPath(storagePath: string): string | null {
+  if (!storagePath || storagePath.includes("\0")) return null;
+
+  const normalized = storagePath.replace(/\\/g, "/");
+  if (!normalized || normalized === "." || path.isAbsolute(normalized)) {
+    return null;
+  }
+
+  const root = path.resolve(uploadsRoot());
+  const absolute = path.resolve(root, normalized);
+  const prefix = root.endsWith(path.sep) ? root : `${root}${path.sep}`;
+  if (absolute !== root && !absolute.startsWith(prefix)) {
+    return null;
+  }
+  return absolute;
 }
 
 /** Read a small prefix for magic-byte checks without loading the whole file. */

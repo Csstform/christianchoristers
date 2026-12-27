@@ -28,6 +28,9 @@ export async function GET(
   }
 
   const absolute = absoluteUploadPath(file.storagePath);
+  if (!absolute) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
   try {
     const info = await stat(absolute);
     if (!info.isFile()) {
@@ -77,10 +80,13 @@ export async function DELETE(
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  try {
-    await unlink(absoluteUploadPath(file.storagePath));
-  } catch {
-    // Ignore missing on-disk files.
+  const absolute = absoluteUploadPath(file.storagePath);
+  if (absolute) {
+    try {
+      await unlink(absolute);
+    } catch {
+      // Ignore missing on-disk files.
+    }
   }
 
   revalidatePath("/app/files");

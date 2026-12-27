@@ -30,6 +30,9 @@ export async function GET(
 
   const storagePath = suggestion.linkOrPath!;
   const absolute = absoluteUploadPath(storagePath);
+  if (!absolute) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
   try {
     const info = await stat(absolute);
     if (!info.isFile()) {

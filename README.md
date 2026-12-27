@@ -33,6 +33,7 @@ cp .env.example .env   # fill SMTP_*, AUTH_SECRET, strong DB password, APP_BASE_
 # Set NODE_ENV=production so session cookies get the Secure flag
 docker compose up -d --build
 # Migrations run automatically on container start (scripts/run-migrate.mjs)
+# Entrypoint chowns the uploads volume for the node user, then drops privileges
 ```
 
 Point Cloudflare DNS at the droplet when ready to cut over from MediaServe/WordPress.
