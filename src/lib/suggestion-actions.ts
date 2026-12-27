@@ -71,10 +71,13 @@ export async function deleteSuggestionAction(
     if (!deleted) throw new Error("Suggestion not found.");
 
     if (isStoredSuggestionFile(deleted.linkOrPath) && deleted.linkOrPath) {
-      try {
-        await unlink(absoluteUploadPath(deleted.linkOrPath));
-      } catch {
-        // Ignore missing on-disk files.
+      const absolute = absoluteUploadPath(deleted.linkOrPath);
+      if (absolute) {
+        try {
+          await unlink(absolute);
+        } catch {
+          // Ignore missing on-disk files.
+        }
       }
     }
 

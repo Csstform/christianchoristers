@@ -146,10 +146,13 @@ export async function updateAlbumStreaming(
   let localAudioPath = existing.localAudioPath;
   if (input.clearLocalAudio) {
     if (existing.localAudioPath) {
-      try {
-        await unlink(absoluteUploadPath(existing.localAudioPath));
-      } catch {
-        // File may already be gone.
+      const absolute = absoluteUploadPath(existing.localAudioPath);
+      if (absolute) {
+        try {
+          await unlink(absolute);
+        } catch {
+          // File may already be gone.
+        }
       }
     }
     localAudioPath = null;
@@ -202,10 +205,13 @@ export async function saveAlbumLocalAudio(input: {
   await mkdir(path.dirname(absolute), { recursive: true });
 
   if (album.localAudioPath && album.localAudioPath !== relative) {
-    try {
-      await unlink(absoluteUploadPath(album.localAudioPath));
-    } catch {
-      // Ignore missing previous file.
+    const previous = absoluteUploadPath(album.localAudioPath);
+    if (previous) {
+      try {
+        await unlink(previous);
+      } catch {
+        // Ignore missing previous file.
+      }
     }
   }
 
@@ -229,8 +235,10 @@ export async function localAlbumAudioAvailable(
   if (!album.localAudioPath) return false;
   const safe = safeAlbumAudioPath(album.localAudioPath);
   if (!safe) return false;
+  const absolute = absoluteUploadPath(safe);
+  if (!absolute) return false;
   try {
-    await access(absoluteUploadPath(safe));
+    await access(absolute);
     return true;
   } catch {
     return false;

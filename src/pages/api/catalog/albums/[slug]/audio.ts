@@ -38,6 +38,10 @@ export default async function handler(
   }
 
   const absolute = absoluteUploadPath(safe);
+  if (!absolute) {
+    res.status(404).json({ error: "Not found" });
+    return;
+  }
   let size = 0;
   try {
     const info = await stat(absolute);

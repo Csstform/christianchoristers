@@ -23,10 +23,13 @@ export async function deleteVaultFileAction(
 
     const file = await deleteVaultFile(fileId);
     if (!file) throw new Error("File not found.");
-    try {
-      await unlink(absoluteUploadPath(file.storagePath));
-    } catch {
-      // Ignore missing on-disk files.
+    const absolute = absoluteUploadPath(file.storagePath);
+    if (absolute) {
+      try {
+        await unlink(absolute);
+      } catch {
+        // Ignore missing on-disk files.
+      }
     }
     revalidatePath("/app/files");
     return { ok: true, message: "File removed." };
