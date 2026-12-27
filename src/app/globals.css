@@ -27,11 +27,15 @@
 
 html {
   scroll-behavior: smooth;
+  /* Stop iOS/Android page-pan when a child still reports a wide scrollWidth. */
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
   color: var(--ink);
   background:
     radial-gradient(1200px 600px at 10% -10%, rgba(154, 107, 47, 0.12), transparent 55%),
@@ -330,9 +334,11 @@ a {
 }
 
 .section {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: 4.5rem 1.5rem;
+  min-width: 0;
 }
 
 .section h1,
@@ -642,9 +648,11 @@ a {
 
 .auth-panel,
 .app-shell {
+  width: 100%;
   max-width: 960px;
   margin: 0 auto;
   padding: 5rem 1.5rem 3rem;
+  min-width: 0;
 }
 
 .auth-panel {
@@ -698,11 +706,20 @@ a {
 .form input,
 .form select,
 .form textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid var(--line);
   background: var(--white);
   border-radius: 0.55rem;
   padding: 0.7rem 0.8rem;
   font: inherit;
+}
+
+.form input[type="checkbox"],
+.form input[type="radio"] {
+  width: auto;
+  max-width: none;
 }
 
 .form button {
@@ -758,6 +775,8 @@ a {
   border-radius: 1rem;
   padding: 1.2rem 1.25rem;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .app-card h2 {
@@ -874,6 +893,8 @@ a {
   border-radius: 0.9rem;
   padding: 1rem 1.1rem;
   background: rgba(255, 255, 255, 0.8);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .song-card__header {
@@ -881,6 +902,16 @@ a {
   justify-content: space-between;
   gap: 0.75rem;
   align-items: flex-start;
+  min-width: 0;
+}
+
+.song-card__header > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.song-card code {
+  overflow-wrap: anywhere;
 }
 
 .song-card h3 {
@@ -1034,11 +1065,17 @@ a {
 
 .rsvp-table-wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  max-width: 100%;
 }
 
 .rsvp-table-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: 0.85rem;
   background: rgba(255, 255, 255, 0.85);
@@ -1059,11 +1096,67 @@ a {
 }
 
 .rsvp-table th {
+  white-space: nowrap;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   background: rgba(243, 246, 250, 0.9);
+}
+
+.members-table {
+  /* Fixed layout + grid minmax containment keeps the page from growing
+     wider than the phone viewport. */
+  table-layout: fixed;
+}
+
+.members-table td:nth-child(1),
+.members-table td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .members-table th,
+  .members-table td {
+    padding: 0.55rem 0.45rem;
+    font-size: 0.84rem;
+  }
+
+  .members-table th {
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* Drop Joined on phones so Name/Email/Manage stay readable. */
+  .members-table th:nth-child(5),
+  .members-table td:nth-child(5) {
+    display: none;
+  }
+
+  .members-table th:nth-child(1),
+  .members-table td:nth-child(1) {
+    width: 22%;
+  }
+
+  .members-table th:nth-child(2),
+  .members-table td:nth-child(2) {
+    width: 30%;
+  }
+
+  .members-table th:nth-child(6),
+  .members-table td:nth-child(6) {
+    width: 26%;
+  }
+
+  .member-inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .member-inline-form select,
+  .member-inline-form .btn-quiet {
+    width: 100%;
+  }
 }
 
 .rsvp-table tr:last-child td {
@@ -1140,7 +1233,8 @@ a {
 .member-actions {
   display: grid;
   gap: 0.45rem;
-  min-width: 12rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .member-inline-form {
@@ -1148,14 +1242,22 @@ a {
   flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
+  max-width: 100%;
 }
 
 .member-inline-form select {
   font: inherit;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 5.5rem;
   padding: 0.35rem 0.5rem;
   border-radius: 0.5rem;
   border: 1px solid var(--line);
   background: #fff;
+}
+
+.member-inline-form .btn-quiet {
+  flex: 0 1 auto;
 }
 
 .member-actions .form-ok,
