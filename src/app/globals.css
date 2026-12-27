@@ -758,8 +758,41 @@ a {
   align-items: flex-start;
 }
 
-.app-nav-header > div {
+.app-nav-brand {
   min-width: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.app-nav-logo__img {
+  width: clamp(7rem, 28vw, 8.75rem);
+  height: auto;
+}
+
+.app-nav-signed-in {
+  margin: 0;
+}
+
+.app-nav-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.app-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+}
+
+.app-theme-toggle__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
 }
 
 .app-nav-logout {
@@ -1620,3 +1653,146 @@ a {
     padding-top: 8rem;
   }
 }
+
+/* Member app dark theme — scoped via data-app-theme on <html>.
+   Public pages never set the attribute, so they stay on the light tokens. */
+html[data-app-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8eef7;
+  --ink-soft: #a7b4c8;
+  --paper: #121820;
+  --paper-deep: #0b1017;
+  --line: rgba(232, 238, 247, 0.14);
+  --accent: #d0a45e;
+  --accent-soft: #c9a46a;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --background: var(--paper);
+  --app-surface: #1a2332;
+  --app-surface-soft: rgba(26, 35, 50, 0.88);
+  --app-surface-strong: #222d40;
+  --app-inverse: #0b1017;
+}
+
+html[data-app-theme="dark"] body {
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(201, 164, 106, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(80, 110, 160, 0.14), transparent 50%),
+    linear-gradient(180deg, #151c28 0%, var(--paper-deep) 100%);
+}
+
+html[data-app-theme="dark"] .btn-dark {
+  background: var(--ink);
+  color: var(--app-inverse);
+}
+
+html[data-app-theme="dark"] .btn-quiet {
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+html[data-app-theme="dark"] .btn-quiet:hover {
+  color: var(--ink);
+}
+
+html[data-app-theme="dark"] .form input,
+html[data-app-theme="dark"] .form select,
+html[data-app-theme="dark"] .form textarea,
+html[data-app-theme="dark"] .music-search input,
+html[data-app-theme="dark"] .member-inline-form select,
+html[data-app-theme="dark"] .suggestion-status select {
+  background: var(--app-surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+html[data-app-theme="dark"] .app-card,
+html[data-app-theme="dark"] .song-card,
+html[data-app-theme="dark"] .vault-row,
+html[data-app-theme="dark"] .music-details,
+html[data-app-theme="dark"] .catalog-album-card {
+  background: var(--app-surface-soft);
+  box-shadow: var(--shadow);
+}
+
+html[data-app-theme="dark"] .music-tabs {
+  background: var(--app-surface-soft);
+}
+
+html[data-app-theme="dark"] .music-tabs a.is-active {
+  background: var(--ink);
+  color: var(--app-inverse);
+}
+
+html[data-app-theme="dark"] .app-nav-more__panel {
+  background: var(--app-surface-strong);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+html[data-app-theme="dark"] .app-nav-more__panel a:hover,
+html[data-app-theme="dark"] .app-nav-more__panel a[aria-current="page"] {
+  background: rgba(232, 238, 247, 0.08);
+}
+
+html[data-app-theme="dark"] .app-bottom-nav {
+  background: rgba(18, 24, 32, 0.94);
+}
+
+html[data-app-theme="dark"] .app-nav-sheet__backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+html[data-app-theme="dark"] .app-nav-sheet__panel {
+  background: var(--app-surface);
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.4);
+}
+
+html[data-app-theme="dark"] .app-nav-sheet__handle {
+  background: rgba(232, 238, 247, 0.22);
+}
+
+html[data-app-theme="dark"] .song-pill--active {
+  background: rgba(46, 120, 74, 0.28);
+  color: #b6ebc6;
+}
+
+html[data-app-theme="dark"] .song-pill--archive {
+  background: rgba(232, 238, 247, 0.1);
+  color: var(--ink-soft);
+}
+
+html[data-app-theme="dark"] .form-error {
+  color: #f0b4b4;
+  background: rgba(139, 30, 30, 0.28);
+}
+
+html[data-app-theme="dark"] .form-ok {
+  color: #b6ebc6;
+  background: rgba(46, 120, 74, 0.28);
+}
+
+html[data-app-theme="dark"] .waveform-player__play,
+html[data-app-theme="dark"] .waveform-player__mute {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .app-theme-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .app-theme-toggle {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+}
+
