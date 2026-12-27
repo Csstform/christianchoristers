@@ -762,11 +762,33 @@ a {
   min-width: 0;
   display: grid;
   gap: 0.35rem;
+  flex: 1 1 auto;
+}
+
+.app-nav-logo {
+  /* Keep the mark from collapsing in the header flex row (esp. iOS Safari). */
+  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .app-nav-logo__img {
-  width: clamp(7rem, 28vw, 8.75rem);
+  /* Explicit CSS size — do not set width/height:auto inline on next/image;
+     that overrides this and can collapse the mark in tight mobile headers. */
+  width: clamp(7.5rem, 42vw, 9rem);
+  max-width: 100%;
   height: auto;
+}
+
+.app-nav-logo__img--light {
+  display: none;
+}
+
+html[data-app-theme="dark"] .app-nav-logo__img--ink {
+  display: none;
+}
+
+html[data-app-theme="dark"] .app-nav-logo__img--light {
+  display: block;
 }
 
 .app-nav-signed-in {
@@ -780,6 +802,22 @@ a {
   align-items: center;
   gap: 0.55rem;
   flex-shrink: 0;
+}
+
+@media (max-width: 419px) {
+  .app-nav-header {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  .app-nav-brand {
+    flex: 1 1 100%;
+  }
+
+  .app-nav-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
 
 .app-theme-toggle {
