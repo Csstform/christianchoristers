@@ -6,13 +6,13 @@ import {
 } from "@/components/admin/site-settings-forms";
 import { AppNav } from "@/components/app-nav";
 import { getCurrentUser } from "@/lib/auth";
-import { canUpload } from "@/lib/roles";
+import { canManageSettings } from "@/lib/roles";
 import { getAlbumSetUrl, getStreamingLinks } from "@/lib/site-settings";
 
 export default async function AdminSiteSettingsPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  if (!canUpload(user.role)) redirect("/app");
+  if (!canManageSettings(user.role)) redirect("/app");
 
   const [streamingLinks, albumSetUrl] = await Promise.all([
     getStreamingLinks(),

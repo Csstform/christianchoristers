@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
-import { canUpload } from "@/lib/roles";
+import { canManageSettings } from "@/lib/roles";
 import {
   updateAlbumSetUrl,
   updateStreamingLinks,
@@ -13,11 +13,11 @@ export type SiteSettingsActionResult =
   | { ok: true; message?: string }
   | { ok: false; error: string };
 
-async function requireManager() {
+async function requireSettingsAdmin() {
   const user = await getCurrentUser();
   if (!user) throw new Error("Unauthorized");
-  if (!canUpload(user.role)) {
-    throw new Error("Managers and above can manage site settings.");
+  if (!canManageSettings(user.role)) {
+    throw new Error("Admins can manage site settings.");
   }
   return user;
 }
@@ -27,7 +27,7 @@ export async function updateStreamingLinksAction(
   formData: FormData,
 ): Promise<SiteSettingsActionResult> {
   try {
-    await requireManager();
+    await requireSettingsAdmin();
     const labels = formData.getAll("label").map(String);
     const hrefs = formData.getAll("href").map(String);
     const links: StreamingLink[] = labels.map((label, index) => ({
@@ -52,7 +52,7 @@ export async function updateAlbumSetUrlAction(
   formData: FormData,
 ): Promise<SiteSettingsActionResult> {
   try {
-    await requireManager();
+    await requireSettingsAdmin();
     await updateAlbumSetUrl(String(formData.get("albumSetUrl") ?? ""));
     revalidatePath("/music");
     revalidatePath("/app/admin/settings");
