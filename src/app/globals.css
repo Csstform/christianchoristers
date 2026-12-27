@@ -59,7 +59,8 @@ a {
   position: absolute;
   inset: 0 0 auto;
   z-index: 10;
-  padding: 1.25rem 1.5rem;
+  /* env(safe-area-inset-*) keeps the mark clear of the iPhone notch/Dynamic Island. */
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1.5rem 2.75rem;
   /* Dense top scrim so logo + nav stay readable over light stone in the hero. */
   background: linear-gradient(
     180deg,
@@ -68,12 +69,12 @@ a {
     rgba(12, 20, 34, 0.22) 68%,
     transparent 100%
   );
-  padding-bottom: 2.75rem;
 }
 
 .site-header--solid {
   position: sticky;
   top: 0;
+  padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
   padding-bottom: 1.25rem;
   background: rgba(243, 246, 250, 0.92);
   backdrop-filter: blur(10px);
@@ -101,10 +102,9 @@ a {
   height: auto;
 }
 
-/* Old Artboard mark is dark ink; flip to white over the home hero. */
-.site-header:not(.site-header--solid) .brand-logo {
-  filter: brightness(0) invert(1)
-    drop-shadow(0 1px 10px rgba(12, 20, 34, 0.35));
+/* Soft lift only — color comes from brand-logo-light.png, not CSS invert. */
+.brand-logo--light {
+  filter: drop-shadow(0 1px 10px rgba(12, 20, 34, 0.45));
 }
 
 .site-nav {
