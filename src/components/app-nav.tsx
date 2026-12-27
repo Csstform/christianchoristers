@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   useEffect,
@@ -8,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { AppThemeToggle, useAppTheme } from "@/components/app-theme";
 import { logoutAction } from "@/lib/actions";
 import type { SessionUser } from "@/lib/auth";
 import {
@@ -154,6 +156,9 @@ export function AppNav({
   const moreLinks = buildMoreLinks(user.role);
   const moreHrefs = moreLinks.map((link) => link.href);
   const moreActive = isMoreCurrent(current, moreHrefs);
+  const { resolved: theme } = useAppTheme();
+  const logoSrc =
+    theme === "dark" ? "/brand-logo-light.png" : "/brand-logo.png";
   const [moreOpen, setMoreOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const morePanelId = useId();
@@ -207,17 +212,36 @@ export function AppNav({
   return (
     <div className="app-nav-chrome">
       <div className="app-nav-header">
-        <div>
-          <h1>Member app</h1>
-          <p className="muted">
+        <div className="app-nav-brand">
+          <Link
+            href="/app"
+            className="brand-mark app-nav-logo"
+            aria-label="Christian Choristers member home"
+          >
+            <Image
+              src={logoSrc}
+              alt="Christian Choristers"
+              width={160}
+              height={72}
+              className={`brand-logo app-nav-logo__img${
+                theme === "dark" ? " brand-logo--light" : ""
+              }`}
+              style={{ width: "auto", height: "auto" }}
+              priority
+            />
+          </Link>
+          <p className="muted app-nav-signed-in">
             Signed in as {user.name} · {user.role}
           </p>
         </div>
-        <form action={logoutAction}>
-          <button className="btn btn-dark app-nav-logout" type="submit">
-            Log out
-          </button>
-        </form>
+        <div className="app-nav-header-actions">
+          <AppThemeToggle />
+          <form action={logoutAction}>
+            <button className="btn btn-dark app-nav-logout" type="submit">
+              Log out
+            </button>
+          </form>
+        </div>
       </div>
 
       <nav className="app-nav app-nav--desktop" aria-label="Member">
