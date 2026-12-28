@@ -15,24 +15,33 @@ function yn(value: "yes" | "no") {
   return value === "yes" ? "Yes" : "No";
 }
 
-export function RsvpTable({ rows }: { rows: RsvpRow[] }) {
+export function RsvpTable({
+  rows,
+  audience = "members",
+}: {
+  rows: RsvpRow[];
+  /** Members see the internal note; outside share links use a neutral label. */
+  audience?: "members" | "outside";
+}) {
   if (rows.length === 0) {
     return <p className="muted">No RSVPs yet.</p>;
   }
 
   const comingCount = rows.filter((r) => r.coming === "yes").length;
+  const visibilityNote =
+    audience === "outside" ? "live share view" : "visible to all members";
 
   return (
     <div className="rsvp-table-wrap">
       <p className="muted">
         {comingCount} coming · {rows.length} response{rows.length === 1 ? "" : "s"}{" "}
-        (visible to all members)
+        ({visibilityNote})
       </p>
       <div className="rsvp-table-scroll">
         <table className="rsvp-table">
           <thead>
             <tr>
-              <th>Member</th>
+              <th>{audience === "outside" ? "Name" : "Member"}</th>
               <th>Coming</th>
               <th>Practice Sat</th>
               <th>Program Sat</th>

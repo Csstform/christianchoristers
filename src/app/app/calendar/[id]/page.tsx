@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { AppNav } from "@/components/app-nav";
 import { ProgramEditForm } from "@/components/calendar/program-edit-form";
 import { RsvpForm } from "@/components/calendar/rsvp-form";
+import { RsvpSharePanel } from "@/components/calendar/rsvp-share-panel";
 import { RsvpTable } from "@/components/calendar/rsvp-table";
 import { getCurrentUser } from "@/lib/auth";
 import {
@@ -12,6 +13,7 @@ import {
   listRsvpsForProgram,
   toDatetimeLocalValue,
 } from "@/lib/programs";
+import { getActiveShareForProgram } from "@/lib/rsvp-share";
 import { canManagePrograms } from "@/lib/roles";
 
 export default async function ProgramDetailPage({
@@ -26,11 +28,13 @@ export default async function ProgramDetailPage({
   const program = await getProgram(id);
   if (!program) notFound();
 
-  const [mine, all] = await Promise.all([
+  const manager = canManagePrograms(user.role);
+
+  const [mine, all, activeShare] = await Promise.all([
     getUserRsvp(program.id, user.id),
     listRsvpsForProgram(program.id),
+    manager ? getActiveShareForProgram(program.id) : Promise.resolve(null),
   ]);
-  const manager = canManagePrograms(user.role);
 
   return (
     <>
@@ -73,6 +77,35 @@ export default async function ProgramDetailPage({
           <h3>All RSVPs</h3>
           <RsvpTable rows={all} />
         </section>
+
+        {manager ? (
+          <section className="calendar-section">
+            <h3>Outside RSVP share link</h3>
+            <RsvpSharePanel
+              programId={program.id}
+              active={
+                activeShare
+                  ? {
+                      id: activeShare.id,
+                      hasPassword: activeShare.hasPassword,
+                      createdByName: activeShare.createdByName,
+                      createdAtLabel: activeShare.createdAt.toLocaleString(
+                        "en-US",
+                        {
+                          timeZone: "America/Detroit",
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                          hour: "numeric",
+                          minute: "2-digit",
+                        },
+                      ),
+                    }
+                  : null
+              }
+            />
+          </section>
+        ) : null}
 
         {manager ? (
           <details className="music-details">

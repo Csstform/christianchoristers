@@ -201,6 +201,33 @@ export const rsvps = pgTable(
   ],
 );
 
+/**
+ * Opaque capability URLs for outside (non-member) RSVP viewers.
+ * Raw token is never stored — only SHA-256 hash, matching invites/sessions.
+ */
+export const rsvpShareLinks = pgTable(
+  "rsvp_share_links",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    programId: uuid("program_id")
+      .notNull()
+      .references(() => programs.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull(),
+    /** Optional bcrypt hash; when set, viewers must unlock with a password. */
+    passwordHash: text("password_hash"),
+    createdById: uuid("created_by_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("rsvp_share_links_token_hash_idx").on(table.tokenHash),
+  ],
+);
+
 export const files = pgTable("files", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
