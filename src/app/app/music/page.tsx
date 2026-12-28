@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AppNav } from "@/components/app-nav";
+import { BulkMusicUpload } from "@/components/music/bulk-music-upload";
 import { MusicSearch } from "@/components/music/music-search";
 import { SongCard } from "@/components/music/song-card";
 import { SongCreateForm } from "@/components/music/song-create-form";
@@ -57,10 +58,16 @@ export default async function AppMusicPage({
         <MusicSearch status={status} query={query} />
 
         {canUpload(user.role) ? (
-          <details className="music-details" open={songs.length === 0}>
-            <summary>Add a song</summary>
-            <SongCreateForm />
-          </details>
+          <>
+            <details className="music-details" open={songs.length === 0}>
+              <summary>Add a song</summary>
+              <SongCreateForm />
+            </details>
+            <details className="music-details">
+              <summary>Bulk upload</summary>
+              <BulkMusicUpload />
+            </details>
+          </>
         ) : null}
 
         {songs.length === 0 ? (
