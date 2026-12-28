@@ -240,23 +240,43 @@ export async function upsertRsvp(input: {
   return row;
 }
 
-export function formatProgramWhen(startsAt: Date, endsAt?: Date | null): string {
-  const opts: Intl.DateTimeFormatOptions = {
-    timeZone: "America/Detroit",
-    weekday: "short",
-    month: "short",
-    day: "numeric",
+const PROGRAM_TZ = "America/Detroit";
+
+const PROGRAM_WHEN_FULL: Intl.DateTimeFormatOptions = {
+  timeZone: PROGRAM_TZ,
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+};
+
+/** YYYY-MM-DD calendar day in America/Detroit (for same-day vs multi-day). */
+function detroitDayKey(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: PROGRAM_TZ,
     year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  };
-  const start = startsAt.toLocaleString("en-US", opts);
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+export function formatProgramWhen(startsAt: Date, endsAt?: Date | null): string {
+  const start = startsAt.toLocaleString("en-US", PROGRAM_WHEN_FULL);
   if (!endsAt) return start;
-  return `${start} – ${endsAt.toLocaleString("en-US", {
-    timeZone: "America/Detroit",
-    hour: "numeric",
-    minute: "2-digit",
-  })}`;
+
+  // Same calendar day: keep a compact "date … start – end time" range.
+  // Multi-day (or overnight): include the full end datetime so the span is clear.
+  if (detroitDayKey(startsAt) === detroitDayKey(endsAt)) {
+    return `${start} – ${endsAt.toLocaleString("en-US", {
+      timeZone: PROGRAM_TZ,
+      hour: "numeric",
+      minute: "2-digit",
+    })}`;
+  }
+
+  return `${start} – ${endsAt.toLocaleString("en-US", PROGRAM_WHEN_FULL)}`;
 }
 
 /** Compact calendar chip parts for public schedule cards (America/Detroit). */
