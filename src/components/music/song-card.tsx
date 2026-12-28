@@ -112,6 +112,7 @@ export function SongCard({
           <p className="muted song-part__hint">
             Use matching labels (for example “Resurrection Power” on both the
             PDF and the MP3) so sheet music and rehearsal audio group together.
+            Multiple files can be selected in one upload.
           </p>
           <SongAssetUpload songId={song.id} />
         </details>

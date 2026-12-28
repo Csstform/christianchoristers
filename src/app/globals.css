@@ -1193,6 +1193,60 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
   }
 }
 
+.music-bulk {
+  margin-top: 0.75rem;
+}
+
+.music-bulk__preview {
+  margin: 0.75rem 0;
+}
+
+.music-bulk__groups {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.music-bulk__progress {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.music-bulk__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 0.92rem;
+}
+
+.music-bulk__row-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.music-bulk__row-status {
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+
+.music-bulk__row--done .music-bulk__row-status {
+  color: var(--ok, #1f6b3a);
+}
+
+.music-bulk__row--error .music-bulk__row-status {
+  color: var(--danger, #9b1c1c);
+}
+
 .music-empty {
   margin: 1rem 0 0;
 }
@@ -1978,6 +2032,7 @@ html[data-app-theme="dark"] .app-card,
 html[data-app-theme="dark"] .song-card,
 html[data-app-theme="dark"] .vault-row,
 html[data-app-theme="dark"] .music-details,
+html[data-app-theme="dark"] .music-bulk__row,
 html[data-app-theme="dark"] .catalog-album-card {
   background: var(--app-surface-soft);
   box-shadow: var(--shadow);
