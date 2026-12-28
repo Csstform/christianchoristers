@@ -36,24 +36,24 @@ export function MemberList({
           <tbody>
             {members.map((member) => (
               <tr key={member.id}>
-                <td>
+                <td data-label="Name">
                   <strong>{member.name}</strong>
                 </td>
-                <td>{member.email}</td>
-                <td>
+                <td data-label="Email">{member.email}</td>
+                <td data-label="Role">
                   <span className={`member-pill member-pill--${member.role}`}>
                     {member.role}
                   </span>
                 </td>
-                <td>
+                <td data-label="Status">
                   <span
                     className={`member-pill member-pill--${member.status}`}
                   >
                     {member.status}
                   </span>
                 </td>
-                <td>{formatJoined(member.createdAt)}</td>
-                <td>
+                <td data-label="Joined">{formatJoined(member.createdAt)}</td>
+                <td data-label="Manage">
                   <MemberRowActions
                     member={{
                       id: member.id,
