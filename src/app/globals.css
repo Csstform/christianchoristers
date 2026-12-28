@@ -658,7 +658,14 @@ a {
 /* Room for sticky member bottom nav on phones */
 @media (max-width: 719px) {
   .app-shell {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 419px) {
+  .app-shell {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 
@@ -793,6 +800,7 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
 
 .app-nav-signed-in {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .app-nav-header-actions {
@@ -919,7 +927,7 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
   justify-items: center;
   gap: 0.2rem;
   min-width: 0;
-  padding: 0.35rem 0.2rem;
+  padding: 0.35rem 0.15rem;
   border: none;
   background: none;
   color: var(--ink-soft);
@@ -943,6 +951,26 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
 .app-bottom-nav__icon {
   width: 1.35rem;
   height: 1.35rem;
+}
+
+/* Narrow phones: keep 5 tabs readable without label collision. */
+@media (max-width: 379px) {
+  .app-bottom-nav {
+    gap: 0;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+  }
+
+  .app-bottom-nav__item {
+    padding: 0.3rem 0.05rem;
+    font-size: 0.6rem;
+    letter-spacing: 0;
+  }
+
+  .app-bottom-nav__icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
 }
 
 .app-bottom-nav__item:hover,
@@ -1092,11 +1120,20 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
   flex-wrap: wrap;
   align-items: flex-start;
   margin-bottom: 1rem;
+  min-width: 0;
+}
+
+.music-library__intro > div {
+  min-width: 0;
+  flex: 1 1 12rem;
 }
 
 .music-tabs {
   display: inline-flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   gap: 0.35rem;
+  max-width: 100%;
   padding: 0.25rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -1122,13 +1159,14 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
 }
 
 .music-search input {
-  flex: 1;
-  min-width: 180px;
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: 0.55rem;
   padding: 0.7rem 0.8rem;
   font: inherit;
-  background: #fff;
+  background: var(--white);
 }
 
 .music-details {
@@ -1314,6 +1352,13 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
   border-radius: 0.9rem;
   padding: 0.95rem 1.05rem;
   background: rgba(255, 255, 255, 0.8);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vault-row > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .vault-row h3 {
@@ -1388,50 +1433,90 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
 
 .members-table td:nth-child(1),
 .members-table td:nth-child(2) {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 @media (max-width: 640px) {
-  .members-table th,
+  /* Stack each member as a card — 6-column table cannot fit phones. */
+  .rsvp-table-scroll:has(.members-table) {
+    overflow: visible;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .members-table,
+  .members-table tbody,
+  .members-table tr,
   .members-table td {
-    padding: 0.55rem 0.45rem;
-    font-size: 0.84rem;
+    display: block;
+    width: 100%;
   }
 
-  .members-table th {
-    font-size: 0.68rem;
-    letter-spacing: 0.02em;
+  .members-table {
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
   }
 
-  /* Drop Joined on phones so Name/Email/Manage stay readable. */
-  .members-table th:nth-child(5),
-  .members-table td:nth-child(5) {
+  .members-table thead {
     display: none;
   }
 
-  .members-table th:nth-child(1),
-  .members-table td:nth-child(1) {
-    width: 22%;
+  .members-table tr {
+    margin: 0 0 0.85rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.8);
   }
 
-  .members-table th:nth-child(2),
-  .members-table td:nth-child(2) {
-    width: 30%;
+  .members-table td {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.55rem 0.75rem;
+    align-items: start;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
-  .members-table th:nth-child(6),
-  .members-table td:nth-child(6) {
-    width: 26%;
+  .members-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .members-table td:first-child {
+    padding-top: 0;
+    font-size: 1.05rem;
+  }
+
+  .members-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-top: 0.15rem;
+  }
+
+  .members-table td:first-child::before {
+    padding-top: 0.35rem;
+  }
+
+  /* Manage controls need the full card width. */
+  .members-table td[data-label="Manage"] {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
   }
 
   .member-inline-form {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .member-inline-form select,
-  .member-inline-form .btn-quiet {
-    width: 100%;
   }
 }
 
@@ -1524,16 +1609,25 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
 .member-inline-form select {
   font: inherit;
   max-width: 100%;
-  min-width: 0;
-  flex: 1 1 5.5rem;
+  min-width: min(5.5rem, 100%);
+  flex: 1 1 auto;
   padding: 0.35rem 0.5rem;
   border-radius: 0.5rem;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--white);
 }
 
 .member-inline-form .btn-quiet {
   flex: 0 1 auto;
+}
+
+@media (max-width: 640px) {
+  .member-inline-form select,
+  .member-inline-form .btn-quiet {
+    width: 100%;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
 }
 
 .member-actions .form-ok,
@@ -1571,6 +1665,8 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
   gap: 0.75rem;
   align-items: baseline;
   margin-bottom: 0.85rem;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .home-card-head h2 {
@@ -1624,6 +1720,8 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
   gap: 0.65rem;
   align-items: end;
   margin-top: 0.9rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .suggestion-status {
@@ -1634,10 +1732,12 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
 
 .suggestion-status select {
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--white);
   border-radius: 0.55rem;
   padding: 0.55rem 0.7rem;
   font: inherit;
+  max-width: 100%;
+  min-width: 0;
 }
 
 @keyframes rise {
@@ -1789,14 +1889,73 @@ html[data-app-theme="dark"] .app-nav-sheet__handle {
   background: rgba(232, 238, 247, 0.22);
 }
 
-html[data-app-theme="dark"] .song-pill--active {
+html[data-app-theme="dark"] .song-pill--active,
+html[data-app-theme="dark"] .song-pill--accepted {
   background: rgba(46, 120, 74, 0.28);
   color: #b6ebc6;
 }
 
-html[data-app-theme="dark"] .song-pill--archive {
+html[data-app-theme="dark"] .song-pill--archive,
+html[data-app-theme="dark"] .song-pill--submitted {
   background: rgba(232, 238, 247, 0.1);
   color: var(--ink-soft);
+}
+
+html[data-app-theme="dark"] .song-pill--reviewing {
+  background: rgba(201, 164, 106, 0.22);
+  color: #e8d0a0;
+}
+
+html[data-app-theme="dark"] .song-pill--declined {
+  background: rgba(139, 30, 30, 0.28);
+  color: #f0b4b4;
+}
+
+html[data-app-theme="dark"] .rsvp-table-scroll {
+  background: var(--app-surface-soft);
+}
+
+html[data-app-theme="dark"] .rsvp-table th {
+  background: color-mix(in srgb, var(--app-surface-strong) 92%, transparent);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  html[data-app-theme="dark"] .members-table tr {
+    background: var(--app-surface-soft);
+  }
+
+  html[data-app-theme="dark"] .rsvp-table-scroll:has(.members-table) {
+    background: transparent;
+  }
+}
+
+html[data-app-theme="dark"] .member-pill {
+  background: rgba(232, 238, 247, 0.08);
+  color: var(--ink-soft);
+}
+
+html[data-app-theme="dark"] .member-pill--admin {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+html[data-app-theme="dark"] .member-pill--active {
+  background: rgba(46, 120, 74, 0.28);
+  border-color: rgba(46, 120, 74, 0.45);
+  color: #b6ebc6;
+}
+
+html[data-app-theme="dark"] .member-pill--invited {
+  background: rgba(201, 164, 106, 0.22);
+  border-color: rgba(201, 164, 106, 0.4);
+  color: #e8d0a0;
+}
+
+html[data-app-theme="dark"] .member-pill--disabled {
+  background: rgba(139, 30, 30, 0.28);
+  border-color: rgba(139, 30, 30, 0.45);
+  color: #f0b4b4;
 }
 
 html[data-app-theme="dark"] .form-error {
@@ -1813,6 +1972,14 @@ html[data-app-theme="dark"] .waveform-player__play,
 html[data-app-theme="dark"] .waveform-player__mute {
   background: color-mix(in srgb, var(--ink) 10%, transparent);
   color: var(--ink);
+}
+
+html[data-app-theme="dark"] .waveform-player__mute:hover {
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+html[data-app-theme="dark"] .waveform-player__track {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 @media (max-width: 480px) {
