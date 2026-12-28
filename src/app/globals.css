@@ -1524,6 +1524,136 @@ html[data-app-theme="dark"] .app-nav-logo__img--light {
   border-bottom: none;
 }
 
+.rsvp-share-panel {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 40rem;
+}
+
+.rsvp-share-status {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.rsvp-share-status p {
+  margin: 0;
+}
+
+.rsvp-share-url-box {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.rsvp-share-url-box label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rsvp-share-url-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.rsvp-share-url-row input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.rsvp-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.rsvp-share-create {
+  margin: 0;
+}
+
+.public-rsvp {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 2rem auto 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.public-rsvp__header h1 {
+  margin: 0.15rem 0 0.35rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.15;
+}
+
+.public-rsvp__eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.public-rsvp__details {
+  margin: 0.65rem 0 0;
+  max-width: 42rem;
+}
+
+.public-rsvp__livebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.public-rsvp__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #2f9e64;
+  box-shadow: 0 0 0 0.2rem rgba(47, 158, 100, 0.18);
+}
+
+.public-rsvp__dot--error {
+  background: #b42318;
+  box-shadow: 0 0 0 0.2rem rgba(180, 35, 24, 0.15);
+}
+
+.public-rsvp__refresh {
+  margin-left: auto;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.public-rsvp__unlock {
+  margin-top: 0.5rem;
+}
+
+.public-rsvp__unlock h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+}
+
+@media (max-width: 640px) {
+  .public-rsvp {
+    width: calc(100% - 1.25rem);
+    margin-top: 1.25rem;
+  }
+
+  .public-rsvp__refresh {
+    margin-left: 0;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1918,6 +2048,10 @@ html[data-app-theme="dark"] .rsvp-table-scroll {
 html[data-app-theme="dark"] .rsvp-table th {
   background: color-mix(in srgb, var(--app-surface-strong) 92%, transparent);
   color: var(--ink-soft);
+}
+
+html[data-app-theme="dark"] .rsvp-share-status {
+  background: var(--app-surface-soft);
 }
 
 @media (max-width: 640px) {
