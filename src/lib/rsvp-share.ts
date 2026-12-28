@@ -5,6 +5,8 @@ import {
   generateToken,
   hashPassword,
   hashToken,
+  hmacSign,
+  hmacVerify,
   verifyPassword,
 } from "@/lib/crypto";
 import { appBaseUrl } from "@/lib/mail";
@@ -52,9 +54,16 @@ export type ActiveShareSummary = {
   createdByName: string | null;
 };
 
-/** Cookie value proving password unlock for a given raw share token. */
+function shareAuthMessage(rawToken: string): string {
+  return `rsvp-share-auth:v1:${rawToken}`;
+}
+
+/**
+ * Cookie value proving a successful password unlock for this share token.
+ * HMAC with AUTH_SECRET — not computable from the URL token alone.
+ */
 export function rsvpShareAuthCookieValue(rawToken: string): string {
-  return hashToken(`rsvp-share-auth:${rawToken}`);
+  return hmacSign(shareAuthMessage(rawToken));
 }
 
 export function rsvpShareAuthCookieOptions(maxAgeSec = 60 * 60 * 24 * 14) {
@@ -278,7 +287,7 @@ export function isSharePasswordUnlocked(
   cookieValue: string | undefined,
 ): boolean {
   if (!cookieValue) return false;
-  return cookieValue === rsvpShareAuthCookieValue(rawToken);
+  return hmacVerify(shareAuthMessage(rawToken), cookieValue);
 }
 
 /**
